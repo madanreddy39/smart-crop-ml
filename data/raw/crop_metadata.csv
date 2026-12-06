@@ -25,3 +25,25 @@ ginger,Ginger,210,240,1200,26,75000,5000,5500,rhizome,false,Ginger(Green)
 turmeric,Turmeric,210,250,1200,27,68000,4500,9500,rhizome,false,Turmeric
 banana,Banana,300,360,1500,28,72000,7000,1800,musaceae,false,Banana
 sugarcane,Sugarcane,300,365,1800,29,65000,8000,340,grass,true,Sugarcane
+arecanut,Arecanut (Betel Nut),365,365,1500,27,55000,6000,42000,palm,false,Arecanut(Betelnut/Supari)
+barley,Barley (Jau),110,130,350,18,15000,2000,1980,cereal,true,Barley (Jau)
+black pepper,Black Pepper,300,365,1800,26,48000,4500,52000,spice,false,Black pepper
+cardamom,Cardamom,300,365,2000,22,75000,5000,145000,spice,false,Cardamoms
+cashewnut,Cashewnut,365,365,1000,28,32000,3000,11500,nut,false,Cashewnuts
+castor seed,Castor Seed,130,160,450,28,14000,1800,6200,oilseed,false,Castor Seed
+cowpea(lobia),Cowpea (Lobia),70,90,380,28,11500,1500,6800,legume,false,Cowpea (Lobia/Karamani)
+guar seed,Guar Seed (Cluster Bean),90,115,350,30,11000,1500,5400,legume,false,Guar Seed(Cluster Beans Seed)
+horse-gram,Horse Gram (Kulthi),90,110,320,27,9500,1200,5200,legume,false,Kulthi(Horse Gram)
+jute,Jute,120,140,1200,30,22000,2500,5335,fiber,true,Jute
+khesari,Khesari (Lathyrus),100,120,300,22,10000,1200,4800,legume,false,Khesari(Teora)
+linseed,Linseed (Alsi),115,135,350,20,11500,1500,6000,oilseed,false,Linseed
+masoor,Lentil (Masoor),110,130,350,21,13500,1800,6700,legume,true,Lentil (Masur)(Whole)
+mesta,Mesta,120,145,800,29,18000,2000,4800,fiber,false,Mesta
+moth,Moth Bean,70,85,280,31,9500,1200,6400,legume,false,Mataki
+niger seed,Niger Seed,95,115,400,25,10500,1400,8717,oilseed,true,Niger Seed (Ramtil)
+peas & beans (pulses),Peas & Beans (Pulses),90,115,400,21,15000,1800,5800,legume,false,Peas(Dry)
+safflower,Safflower (Kusum),115,135,350,22,12500,1500,5940,oilseed,true,Safflower
+sannhamp,Sannhemp,90,110,450,28,10000,1400,4500,fiber,false,Sannhemp
+sweet potato,Sweet Potato,100,125,500,26,22000,2500,1900,tuber,false,Sweet Potato
+tapioca,Tapioca (Cassava),240,300,900,28,30000,3500,1400,tuber,false,Tapioca
+tobacco,Tobacco,120,150,550,26,38000,3500,14500,solanaceae,false,Tobacco

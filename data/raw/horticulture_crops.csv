@@ -1,0 +1,9 @@
+crop_id,display_name,base_yield_q_acre,min_days,max_days,water_need_mm,opt_temp_c,ideal_soils,min_ph,max_ph,cost_per_acre_inr,borewell_extra_inr,fallback_price_inr_q,crop_family,agmarknet_name
+tomato,Tomato,95,75,100,600,24,"Red Loamy|Alluvial|Black",6.0,7.5,42000,3500,1600,solanaceae,Tomato
+green_chilli,Green Chilli (Mirchi),45,85,120,550,26,"Red Loamy|Black|Alluvial",6.0,7.5,38000,3500,3200,solanaceae,Green Chilli
+ladys_finger,Lady's Finger (Bhindi),42,55,75,450,28,"Red Loamy|Alluvial|Black|Sandy",6.0,7.5,24000,2500,2600,malvaceae,Bhindi(Ladies Finger)
+bottle_gourd,Bottle Gourd (Lauki),75,65,85,500,27,"Alluvial|Red Loamy|Sandy",6.0,7.5,22000,2500,1400,cucurbit,Bottle gourd
+pumpkin,Pumpkin (Kaddu),85,90,115,480,26,"Alluvial|Red Loamy|Black",6.0,7.5,20000,2200,1200,cucurbit,Pumpkin
+brinjal,Brinjal (Eggplant),90,85,115,550,26,"Red Loamy|Alluvial|Black",5.5,7.2,34000,3000,1800,solanaceae,Brinjal
+cabbage,Cabbage,105,75,95,450,19,"Alluvial|Red Loamy",6.0,7.2,32000,3000,1300,brassica,Cabbage
+french_beans,French Beans,38,55,70,400,22,"Red Loamy|Alluvial|Laterite",5.8,7.0,26000,2500,3600,legume,Beans

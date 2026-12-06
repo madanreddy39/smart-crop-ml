@@ -17,6 +17,7 @@ MODEL_PATH = "models/yield_lgbm.joblib"
 META_PATH = "models/model_meta.json"
 DB_PATH = "data/processed/india_villages.db"
 CROP_META_PATH = "data/raw/crop_metadata.csv"
+HORT_META_PATH = "data/raw/horticulture_crops.csv"
 
 # Optional: set DATA_GOV_API_KEY env var for live Agmarknet prices
 DATA_GOV_API_KEY = os.environ.get("DATA_GOV_API_KEY", "")
@@ -37,6 +38,13 @@ STATE_NORMALIZE = {
     "pondicherry": "puducherry",
 }
 
+# Crops that cannot be grown reliably without borewell/canal irrigation
+STRICT_IRRIGATED_CROPS = {
+    "sugarcane", "banana", "wheat", "potato", "onion", "garlic",
+    "ginger", "turmeric", "tomato", "cabbage", "brinjal", "green_chilli",
+    "bottle_gourd", "french_beans",
+}
+
 app = FastAPI(title="India Smart Crop Profit Predictor")
 
 # --- Load Artifacts Once at Startup ---
@@ -52,6 +60,20 @@ TRAINED_CROPS = set(CATEGORY_LEVELS["crop"])
 crop_meta_df = pd.read_csv(CROP_META_PATH)
 crop_meta_df["apy_crop"] = crop_meta_df["apy_crop"].astype(str).str.strip().str.lower()
 crop_meta_df = crop_meta_df[crop_meta_df["apy_crop"].isin(TRAINED_CROPS)].copy()
+
+TRAINING_DATA_PATH = "data/processed/training_data.csv"
+
+if os.path.exists(TRAINING_DATA_PATH):
+    _tdf = pd.read_csv(TRAINING_DATA_PATH, usecols=["state", "crop"]).drop_duplicates()
+    STATE_VALID_CROPS = _tdf.groupby("state")["crop"].apply(set).to_dict()
+else:
+    STATE_VALID_CROPS = {}
+
+if os.path.exists(HORT_META_PATH):
+    hort_meta_df = pd.read_csv(HORT_META_PATH)
+    hort_meta_df["crop_id"] = hort_meta_df["crop_id"].astype(str).str.strip().str.lower()
+else:
+    hort_meta_df = pd.DataFrame()
 
 # In-memory weather cache to avoid repeated Open-Meteo calls during the same session
 WEATHER_SESSION_CACHE: dict[tuple, dict] = {}
@@ -194,8 +216,15 @@ def get_rotation_adjustment(prev_crop: str, next_crop: str, next_family: str) ->
     if prev == next_crop:
         return 0.82, 1.05, "Rotation warning: same crop back-to-back (-18% yield risk)"
 
+    # --- UPDATED SECTION ---
     prev_row = crop_meta_df[crop_meta_df["apy_crop"] == prev]
-    prev_family = prev_row["crop_family"].iloc[0] if not prev_row.empty else ""
+    if not prev_row.empty:
+        prev_family = prev_row["crop_family"].iloc[0]
+    elif not hort_meta_df.empty and (hort_meta_df["crop_id"] == prev).any():
+        prev_family = hort_meta_df.loc[hort_meta_df["crop_id"] == prev, "crop_family"].iloc[0]
+    else:
+        prev_family = ""
+    # -----------------------
 
     if prev_family == "legume" and next_family in ("cereal", "solanaceae", "allium", "malvaceae", "grass"):
         return 1.12, 0.92, "Legume rotation bonus: +12% yield & -8% fertilizer cost"
@@ -205,6 +234,35 @@ def get_rotation_adjustment(prev_crop: str, next_crop: str, next_family: str) ->
 
     return 1.0, 1.0, "Healthy crop rotation"
 
+def estimate_vegetable_yield(
+    row: pd.Series, weather: dict, soil_type: str, avg_ph: float, irrigation: str
+) -> float:
+    """Adjusts ICAR/NHB baseline vegetable yield for local temp, soil, pH, and water."""
+    y = float(row["base_yield_q_acre"])
+
+    # Temperature suitability (e.g., prevents cool-season cabbage in peak summer)
+    temp_diff = abs(weather["avg_temp_c"] - float(row["opt_temp_c"]))
+    if temp_diff <= 3:
+        temp_mult = 1.0
+    elif temp_diff <= 6:
+        temp_mult = 0.88
+    elif temp_diff <= 9:
+        temp_mult = 0.72
+    else:
+        temp_mult = 0.50
+
+    # Soil & pH match
+    ideal_soils = [s.strip().lower() for s in str(row["ideal_soils"]).split("|")]
+    soil_mult = 1.0 if soil_type.strip().lower() in ideal_soils else 0.85
+    ph_mult = 1.0 if float(row["min_ph"]) <= avg_ph <= float(row["max_ph"]) else 0.90
+
+    # Irrigation impact (vegetables perform best under borewell/drip)
+    if irrigation == "borewell":
+        water_mult = 1.0
+    else:
+        water_mult = 0.82 if weather["season_rainfall_mm"] >= float(row["water_need_mm"]) * 0.85 else 0.60
+
+    return y * temp_mult * soil_mult * ph_mult * water_mult
 
 def get_live_district_price(state: str, district: str, commodity: str) -> Optional[float]:
     """Optional live Agmarknet lookup when DATA_GOV_API_KEY is configured."""
@@ -262,8 +320,11 @@ def autocomplete_villages(q: str = Query(..., min_length=2), limit: int = 8):
 
 @app.get("/api/crops")
 def list_crops():
-    items = crop_meta_df[["apy_crop", "display_name"]].sort_values("display_name")
-    return items.to_dict(orient="records")
+    items = crop_meta_df[["apy_crop", "display_name"]].copy()
+    if not hort_meta_df.empty:
+        veg = hort_meta_df[["crop_id", "display_name"]].rename(columns={"crop_id": "apy_crop"})
+        items = pd.concat([items, veg], ignore_index=True)
+    return items.sort_values("display_name").to_dict(orient="records")
 
 
 @app.post("/api/predict")
@@ -276,13 +337,17 @@ def predict_crops(req: PredictRequest):
 
     # 1. Pre-filter candidate crops by duration, water feasibility, and budget
     candidates = crop_meta_df.copy()
+    
+    valid_state_crops = STATE_VALID_CROPS.get(state_clean)
+    if valid_state_crops:
+        candidates = candidates[candidates["apy_crop"].isin(valid_state_crops)]
 
     if req.max_duration_days is not None:
         candidates = candidates[candidates["min_days"] <= req.max_duration_days]
 
     if req.irrigation == "rainfed":
-        # Exclude crops whose water need far exceeds expected seasonal rainfall
-        candidates = candidates[candidates["water_need_mm"] <= max(weather["season_rainfall_mm"] * 1.45, 420)]
+        candidates = candidates[~candidates["apy_crop"].isin(STRICT_IRRIGATED_CROPS)]
+        candidates = candidates[candidates["water_need_mm"] <= max(weather["season_rainfall_mm"] * 1.35, 420)]
 
     if candidates.empty:
         return {
@@ -320,10 +385,23 @@ def predict_crops(req: PredictRequest):
         y_mult, cost_mult, rot_note = get_rotation_adjustment(
             req.previous_crop, c["apy_crop"], c["crop_family"]
         )
-        adj_yield_acre = float(base_yield_acre) * y_mult
-        total_yield_q = adj_yield_acre * req.acres
+    # Supplemental irrigation adjustment based on rainfall vs. crop water need
+        water_need = float(c["water_need_mm"])
+        rain_ratio = weather["season_rainfall_mm"] / max(water_need, 1.0)
 
-        irr_extra = float(c["borewell_extra_inr"]) if req.irrigation == "borewell" else 0.0
+        if req.irrigation == "borewell":
+            # Borewell eliminates dry-spell stress; bigger yield boost when rainfall is low
+            irr_yield_mult = 1.22 if rain_ratio < 0.75 else (1.14 if rain_ratio < 1.0 else 1.06)
+            # Only pay full pumping cost when rainfall is below crop need
+            pump_factor = 1.0 if rain_ratio < 0.75 else (0.65 if rain_ratio < 1.0 else 0.30)
+            irr_extra = float(c["borewell_extra_inr"]) * pump_factor
+        else:
+            # Rainfed crops suffer yield loss if seasonal rainfall falls short
+            irr_yield_mult = 0.85 if rain_ratio < 0.80 else 1.0
+            irr_extra = 0.0
+
+        adj_yield_acre = float(base_yield_acre) * y_mult * irr_yield_mult
+        total_yield_q = adj_yield_acre * req.acres
         cost_per_acre = (float(c["cost_per_acre_inr"]) * cost_mult) + irr_extra
         total_cost = cost_per_acre * req.acres
 
@@ -372,7 +450,66 @@ def predict_crops(req: PredictRequest):
             "price_risk": "Low (MSP Floor)" if is_msp else "High (Market Volatile)",
             "rotation_note": rot_note,
         })
+# 4. Hybrid Horticulture Engine (Fresh Vegetables)
+    if not hort_meta_df.empty:
+        veg_candidates = hort_meta_df.copy()
+        if req.max_duration_days is not None:
+            veg_candidates = veg_candidates[veg_candidates["min_days"] <= req.max_duration_days]
 
+        if req.irrigation == "rainfed":
+            veg_candidates = veg_candidates[~veg_candidates["crop_id"].isin(STRICT_IRRIGATED_CROPS)]
+            veg_candidates = veg_candidates[
+                veg_candidates["water_need_mm"] <= max(weather["season_rainfall_mm"] * 1.35, 420)
+            ]
+
+        for _, v in veg_candidates.iterrows():
+            base_yield_acre = estimate_vegetable_yield(v, weather, req.soil_type, req.avg_ph, req.irrigation)
+            y_mult, cost_mult, rot_note = get_rotation_adjustment(
+                req.previous_crop, v["crop_id"], v["crop_family"]
+            )
+            total_yield_q = base_yield_acre * y_mult * req.acres
+
+            irr_extra = float(v["borewell_extra_inr"]) if req.irrigation == "borewell" else 0.0
+            total_cost = ((float(v["cost_per_acre_inr"]) * cost_mult) + irr_extra) * req.acres
+
+            if req.max_budget is not None and total_cost > req.max_budget:
+                continue
+
+            avg_days = int((v["min_days"] + v["max_days"]) / 2)
+            harvest_month_num = ((req.planting_month + max(1, round(avg_days / 30)) - 1) % 12) + 1
+
+            live_price = get_live_district_price(state_clean, district_clean, str(v["agmarknet_name"]))
+            expected_price = live_price if live_price else float(v["fallback_price_inr_q"])
+
+            # Vegetables have higher market price swings than MSP field crops
+            low_price = expected_price * 0.65
+            high_price = expected_price * 1.45
+
+            sowing = recommend_sowing_window(
+                weather["month_daily_temps"],
+                weather["month_daily_rains"],
+                req.planting_month,
+                req.irrigation,
+                float(v["opt_temp_c"]),
+            )
+
+            recommendations.append({
+                "crop": v["display_name"],
+                "duration_days": f"{int(v['min_days'])}–{int(v['max_days'])} days",
+                "sowing_window": sowing["dates"],
+                "sowing_week": sowing["week"],
+                "sowing_reason": sowing["reason"],
+                "harvest_month": MONTH_NAMES[harvest_month_num],
+                "expected_yield_q": round(total_yield_q, 1),
+                "price_per_q": round(expected_price, 0),
+                "price_source": "Live Agmarknet" if live_price else "Regional Veg Avg",
+                "estimated_cost_inr": round(total_cost, 0),
+                "expected_net_profit_inr": round((total_yield_q * expected_price) - total_cost, 0),
+                "profit_range_low_inr": round((total_yield_q * low_price) - total_cost, 0),
+                "profit_range_high_inr": round((total_yield_q * high_price) - total_cost, 0),
+                "price_risk": "High (Perishable Vegetable)",
+                "rotation_note": rot_note,
+            })
     recommendations.sort(key=lambda x: x["expected_net_profit_inr"], reverse=True)
 
     return {
@@ -389,7 +526,7 @@ def predict_crops(req: PredictRequest):
             "season_et0_mm": weather["season_et0_mm"],
             "source": weather["source"],
         },
-        "recommendations": recommendations[:6],
+        "recommendations": recommendations[:12],
         "message": "" if recommendations else "All suitable crops exceeded your maximum budget. Try increasing your budget or reducing acres.",
     }
 
