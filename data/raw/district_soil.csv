@@ -1,0 +1,625 @@
+state,district,lat,lon,soil_type,avg_ph
+andaman and nicobar islands,nicobars,7.9043,93.5554,Alluvial,6.8
+andaman and nicobar islands,north and middle andaman,12.8346,92.8893,Alluvial,6.8
+andaman and nicobar islands,south andamans,11.6925,92.6995,Alluvial,6.8
+andhra pradesh,alluri sitharama raju,17.9776,82.3774,Red Loamy,6.9
+andhra pradesh,anakapalli,17.6916,82.8276,Red Loamy,6.9
+andhra pradesh,ananthapuramu,14.8228,77.466,Red Loamy,6.9
+andhra pradesh,annamayya,13.9248,78.8261,Red Loamy,6.9
+andhra pradesh,bapatla,15.9685,80.4085,Red Loamy,6.9
+andhra pradesh,chittoor,13.1513,78.887,Red Loamy,6.9
+andhra pradesh,dr.b.r.ambedkar konaseema,16.6587,81.9836,Red Loamy,6.9
+andhra pradesh,east godavari,17.0156,81.741,Red Loamy,6.9
+andhra pradesh,eluru,16.9295,81.1734,Red Loamy,6.9
+andhra pradesh,guntur,16.2898,80.4787,Red Loamy,6.9
+andhra pradesh,kakinada,17.1803,82.2522,Red Loamy,6.9
+andhra pradesh,krishna,16.3351,80.9832,Red Loamy,6.9
+andhra pradesh,kurnool,15.6446,77.4937,Red Loamy,6.9
+andhra pradesh,nandyal,15.4151,78.3283,Red Loamy,6.9
+andhra pradesh,ntr,16.8111,80.4347,Red Loamy,6.9
+andhra pradesh,palnadu,16.3579,79.894,Red Loamy,6.9
+andhra pradesh,parvathipuram manyam,18.7686,83.5074,Red Loamy,6.9
+andhra pradesh,prakasam,15.5701,79.5006,Red Loamy,6.9
+andhra pradesh,sri potti sriramulu nellore,14.6655,79.7255,Red Loamy,6.9
+andhra pradesh,sri sathya sai,14.0903,77.766,Red Loamy,6.9
+andhra pradesh,srikakulam,18.6003,84.1246,Red Loamy,6.9
+andhra pradesh,tirupati,13.781,79.7345,Red Loamy,6.9
+andhra pradesh,visakhapatnam,17.8805,83.3087,Red Loamy,6.9
+andhra pradesh,vizianagaram,18.2899,83.4257,Red Loamy,6.9
+andhra pradesh,west godavari,16.6209,81.6104,Red Loamy,6.9
+andhra pradesh,ysr kadapa,14.6837,78.6449,Red Loamy,6.9
+assam,baksa,26.6339,91.3835,Alluvial,5.8
+assam,barpeta,26.362,91.0202,Alluvial,5.8
+assam,biswanath,26.8158,93.3476,Alluvial,5.8
+assam,bongaigaon,26.3486,90.6219,Alluvial,5.8
+assam,cachar,24.8191,92.8177,Alluvial,5.8
+assam,chirang,26.5757,90.584,Alluvial,5.8
+assam,darrang,26.4756,92.0099,Alluvial,5.8
+assam,dhemaji,27.5394,94.6775,Alluvial,5.8
+assam,dibrugarh,27.3259,95.0724,Alluvial,5.8
+assam,dima hasao,25.3985,93.0769,Alluvial,5.8
+assam,goalpara,26.0522,90.5778,Alluvial,5.8
+assam,golaghat,26.5192,93.8656,Alluvial,5.8
+assam,hailakandi,24.602,92.5767,Alluvial,5.8
+assam,jorhat,26.7163,94.2608,Alluvial,5.8
+assam,kamrup metro,26.1452,91.8788,Alluvial,5.8
+assam,kamrup rural,26.1577,91.4343,Alluvial,5.8
+assam,karbi anaglong,26.3178,93.5954,Alluvial,5.8
+assam,karimganj,24.674,92.3861,Alluvial,5.8
+assam,kokrajhar,26.379,90.1075,Alluvial,5.8
+assam,lakhimpur,27.1612,94.111,Alluvial,5.8
+assam,majuli,26.9391,94.14,Alluvial,5.8
+assam,marigaon,26.2944,92.2761,Alluvial,5.8
+assam,nagaon,26.3559,92.7421,Alluvial,5.8
+assam,nalbari,26.3914,91.4082,Alluvial,5.8
+assam,sibsagar,26.9724,94.6608,Alluvial,5.8
+assam,sonitpur,26.7386,92.6569,Alluvial,5.8
+assam,tinsukia,27.57,95.6106,Alluvial,5.8
+assam,udalguri,26.7095,92.042,Alluvial,5.8
+bihar,araria,26.2037,87.4015,Alluvial,7.2
+bihar,arwal,25.1677,84.7031,Alluvial,7.2
+bihar,aurangabad,24.782,84.3906,Alluvial,7.2
+bihar,banka,24.8786,86.8388,Alluvial,7.2
+bihar,begusarai,25.5064,86.0978,Alluvial,7.2
+bihar,bhagalpur,25.2142,87.0552,Alluvial,7.2
+bihar,bhojpur,25.4651,84.5283,Alluvial,7.2
+bihar,buxar,25.485,84.0736,Alluvial,7.2
+bihar,darbhanga,26.0982,86.0203,Alluvial,7.2
+bihar,gaya,24.6937,84.921,Alluvial,7.2
+bihar,gopalganj,26.4537,84.3112,Alluvial,7.2
+bihar,jahanabad,25.1657,85.006,Alluvial,7.2
+bihar,jamui,24.7246,86.3351,Alluvial,7.2
+bihar,kaimur,25.0807,83.6229,Alluvial,7.2
+bihar,katihar,25.5911,87.722,Alluvial,7.2
+bihar,khagaria,25.4818,86.5989,Alluvial,7.2
+bihar,kishanganj,26.2736,87.9243,Alluvial,7.2
+bihar,lakhisarai,25.1619,86.1449,Alluvial,7.2
+bihar,madhepura,25.8071,86.9161,Alluvial,7.2
+bihar,madhubani,26.3825,86.1995,Alluvial,7.2
+bihar,munger,25.2156,86.5361,Alluvial,7.2
+bihar,muzaffarpur,26.1446,85.3284,Alluvial,7.2
+bihar,nalanda,25.2298,85.4349,Alluvial,7.2
+bihar,nawada,24.8124,85.552,Alluvial,7.2
+bihar,pashchimi champaran,27.0596,84.3872,Alluvial,7.2
+bihar,patna,25.452,85.162,Alluvial,7.2
+bihar,purbi champaran,26.5976,84.9495,Alluvial,7.2
+bihar,purnia,25.8365,87.4866,Alluvial,7.2
+bihar,rohtas,25.0668,84.0505,Alluvial,7.2
+bihar,saharsa,25.8224,86.5765,Alluvial,7.2
+bihar,samastipur,25.7955,85.8526,Alluvial,7.2
+bihar,saran,25.909,84.8337,Alluvial,7.2
+bihar,sheikhpura,25.1341,85.8232,Alluvial,7.2
+bihar,sheohar,26.4848,85.3017,Alluvial,7.2
+bihar,sitamarhi,26.5839,85.5429,Alluvial,7.2
+bihar,siwan,26.1598,84.3719,Alluvial,7.2
+bihar,supaul,26.2605,86.8146,Alluvial,7.2
+bihar,vaishali,25.776,85.3477,Alluvial,7.2
+chandigarh,chandigarh,30.7252,76.7746,Alluvial,6.8
+chhatisgarh,balod,20.7604,81.1844,Alluvial,6.8
+chhatisgarh,baloda bazar,21.6064,82.2084,Alluvial,6.8
+chhatisgarh,balrampur,23.5554,83.5219,Alluvial,6.8
+chhatisgarh,bastar,19.1181,81.8882,Alluvial,6.8
+chhatisgarh,bemetara,21.7409,81.5246,Alluvial,6.8
+chhatisgarh,bijapur,18.8815,80.7949,Alluvial,6.8
+chhatisgarh,bilaspur,22.1462,82.1078,Alluvial,6.8
+chhatisgarh,dakshin bastar dantewada,18.8137,81.3873,Alluvial,6.8
+chhatisgarh,dhamtari,20.6055,81.7581,Alluvial,6.8
+chhatisgarh,durg,21.2163,81.3824,Alluvial,6.8
+chhatisgarh,gariyaband,20.4726,82.2482,Alluvial,6.8
+chhatisgarh,gaurela-pendra-marwahi,22.8241,81.9964,Alluvial,6.8
+chhatisgarh,janjgir - champa,21.9643,82.5722,Alluvial,6.8
+chhatisgarh,jashpur,22.7944,83.9296,Alluvial,6.8
+chhatisgarh,kabirdham,22.0813,81.2537,Alluvial,6.8
+chhatisgarh,khairagarh-chhuikadan-gandai,21.5142,80.9711,Alluvial,6.8
+chhatisgarh,kondagaon,19.7657,81.6482,Alluvial,6.8
+chhatisgarh,korba,22.4635,82.5913,Alluvial,6.8
+chhatisgarh,korea,23.3228,82.5356,Alluvial,6.8
+chhatisgarh,mahasamund,21.2211,82.6548,Alluvial,6.8
+chhatisgarh,manendragarh-chirmiri-bharatpur,23.4608,82.0705,Alluvial,6.8
+chhatisgarh,mohla-manpur-ambagarh chowki,20.5937,80.7328,Alluvial,6.8
+chhatisgarh,mungeli,22.1273,81.7111,Alluvial,6.8
+chhatisgarh,narayanpur,19.6021,81.3412,Alluvial,6.8
+chhatisgarh,raigarh,22.1236,83.3491,Alluvial,6.8
+chhatisgarh,raipur,21.2986,81.8384,Alluvial,6.8
+chhatisgarh,rajnandgaon,21.067,80.8282,Alluvial,6.8
+chhatisgarh,sakti,21.8995,82.9822,Alluvial,6.8
+chhatisgarh,sarangarh-bilaigarh,21.5852,83.0814,Alluvial,6.8
+chhatisgarh,sukma,18.4404,81.4898,Alluvial,6.8
+chhatisgarh,surajpur,23.327,82.9126,Alluvial,6.8
+chhatisgarh,surguja,22.976,83.2434,Alluvial,6.8
+chhatisgarh,uttar bastar kanker,20.2326,81.2462,Alluvial,6.8
+chhattisgarh,bastar,19.2761,81.9765,Red Loamy,6.4
+chhattisgarh,dakshin bastar dantewada,19.1921,81.2919,Red Loamy,6.4
+chhattisgarh,jashpur,22.5524,83.4569,Red Loamy,6.4
+chhattisgarh,khairagarh-chhuikadan-gandai,21.4166,80.8304,Red Loamy,6.4
+chhattisgarh,mohla-manpur-ambagarh chowki,20.6078,80.6038,Red Loamy,6.4
+chhattisgarh,narayanpur,19.5399,81.004,Red Loamy,6.4
+chhattisgarh,rajnandgaon,21.3495,80.7907,Red Loamy,6.4
+chhattisgarh,sarangarh-bilaigarh,21.6726,83.3091,Red Loamy,6.4
+chhattisgarh,sukma,17.9395,81.1857,Red Loamy,6.4
+chhattisgarh,uttar bastar kanker,19.9715,80.6638,Red Loamy,6.4
+delhi,central,28.7059,77.2129,Alluvial,6.8
+delhi,east,28.6168,77.3008,Alluvial,6.8
+delhi,new delhi,28.5665,77.1283,Alluvial,6.8
+delhi,north,28.7939,77.1238,Alluvial,6.8
+delhi,north east,28.72,77.256,Alluvial,6.8
+delhi,shahadara,28.6787,77.288,Alluvial,6.8
+delhi,south,28.5123,77.1981,Alluvial,6.8
+delhi,south east,28.5442,77.278,Alluvial,6.8
+goa,north goa,15.5485,73.9719,Laterite,5.8
+goa,south goa,15.2275,74.0656,Laterite,5.8
+gujarat,ahmadabad,22.9051,72.3034,Black,7.6
+gujarat,amreli,21.397,71.2537,Black,7.6
+gujarat,anand,22.4641,72.8202,Black,7.6
+gujarat,aravalli,23.4719,73.3458,Black,7.6
+gujarat,banas kantha,24.2565,72.1539,Black,7.6
+gujarat,bharuch,21.7543,73.0199,Black,7.6
+gujarat,bhavnagar,21.5272,71.8826,Black,7.6
+gujarat,botad,22.1126,71.6792,Black,7.6
+gujarat,chhota udepur,22.1969,73.8498,Black,7.6
+gujarat,dahod,22.8937,74.0865,Black,7.6
+gujarat,dangs,20.7868,73.713,Black,7.6
+gujarat,devbhumi dwarka,22.1085,69.507,Black,7.6
+gujarat,gandhinagar,23.2466,72.7033,Black,7.6
+gujarat,gir somnath,20.9003,70.7588,Black,7.6
+gujarat,jamnagar,22.2891,70.2002,Black,7.6
+gujarat,junagadh,21.3626,70.3926,Black,7.6
+gujarat,kachchh,23.3192,69.5563,Black,7.6
+gujarat,kheda,22.8572,72.9438,Black,7.6
+gujarat,mahesana,23.6275,72.4803,Black,7.6
+gujarat,mahisagar,23.1872,73.6692,Black,7.6
+gujarat,morbi,22.804,70.9024,Black,7.6
+gujarat,narmada,21.7291,73.6471,Black,7.6
+gujarat,navsari,20.8306,73.0891,Black,7.6
+gujarat,panch mahals,22.6637,73.6208,Black,7.6
+gujarat,patan,23.8009,71.8933,Black,7.6
+gujarat,porbandar,21.6564,69.7912,Black,7.6
+gujarat,rajkot,22.0487,70.7545,Black,7.6
+gujarat,sabar kantha,23.8018,73.0392,Black,7.6
+gujarat,surat,21.2532,73.0794,Black,7.6
+gujarat,surendranagar,22.7087,71.5499,Black,7.6
+gujarat,tapi,21.165,73.6159,Black,7.6
+gujarat,vadodara,22.2518,73.2516,Black,7.6
+gujarat,valsad,20.4289,73.1088,Black,7.6
+haryana,ambala,30.3348,76.9392,Alluvial,7.6
+haryana,bhiwani,28.7359,75.8771,Alluvial,7.6
+haryana,charki dadri,28.5706,76.1461,Alluvial,7.6
+haryana,faridabad,28.3555,77.3561,Alluvial,7.6
+haryana,fatehabad,29.6132,75.6138,Alluvial,7.6
+haryana,gurugram,28.3554,76.9286,Alluvial,7.6
+haryana,hisar,29.2077,75.8322,Alluvial,7.6
+haryana,jhajjar,28.59,76.6521,Alluvial,7.6
+haryana,jind,29.4158,76.3324,Alluvial,7.6
+haryana,kaithal,29.8565,76.3991,Alluvial,7.6
+haryana,karnal,29.729,76.948,Alluvial,7.6
+haryana,kurukshetra,30.0494,76.8301,Alluvial,7.6
+haryana,mahendragarh,28.1354,76.1406,Alluvial,7.6
+haryana,nuh,27.9963,77.0501,Alluvial,7.6
+haryana,palwal,28.0851,77.3174,Alluvial,7.6
+haryana,panchkula,30.707,76.9578,Alluvial,7.6
+haryana,panipat,29.342,76.9619,Alluvial,7.6
+haryana,rewari,28.2181,76.5666,Alluvial,7.6
+haryana,rohtak,28.9026,76.556,Alluvial,7.6
+haryana,sirsa,29.6095,74.9334,Alluvial,7.6
+haryana,sonipat,29.0363,76.935,Alluvial,7.6
+haryana,yamunanagar,30.2324,77.2887,Alluvial,7.6
+himachal pradesh,bilaspur,31.39,76.7062,Alluvial,6.5
+himachal pradesh,chamba,32.5848,76.158,Alluvial,6.5
+himachal pradesh,hamirpur,31.6636,76.5333,Alluvial,6.5
+himachal pradesh,kangra,32.0326,76.2834,Alluvial,6.5
+himachal pradesh,kinnaur,31.6578,78.3462,Alluvial,6.5
+himachal pradesh,kullu,31.8122,77.2888,Alluvial,6.5
+himachal pradesh,lahul & spiti,32.5205,77.5637,Alluvial,6.5
+himachal pradesh,mandi,31.6874,76.9026,Alluvial,6.5
+himachal pradesh,shimla,31.1465,77.4724,Alluvial,6.5
+himachal pradesh,sirmaur,30.6366,77.4469,Alluvial,6.5
+himachal pradesh,solan,31.0504,76.8915,Alluvial,6.5
+himachal pradesh,una,31.5797,76.2032,Alluvial,6.5
+jharkhand,bokaro,23.676,86.0321,Red Loamy,6.1
+jharkhand,chatra,24.2282,84.9141,Red Loamy,6.1
+jharkhand,deoghar,24.3362,86.7547,Red Loamy,6.1
+jharkhand,dhanbad,23.8389,86.4575,Red Loamy,6.1
+jharkhand,dumka,24.3418,87.2196,Red Loamy,6.1
+jharkhand,east singhbhum,22.5159,86.5227,Red Loamy,6.1
+jharkhand,garhwa,24.1736,83.7126,Red Loamy,6.1
+jharkhand,giridih,24.3095,86.1418,Red Loamy,6.1
+jharkhand,godda,24.9392,87.3289,Red Loamy,6.1
+jharkhand,gumla,23.0997,84.5544,Red Loamy,6.1
+jharkhand,hazaribagh,24.1136,85.423,Red Loamy,6.1
+jharkhand,jamtara,23.9882,86.8882,Red Loamy,6.1
+jharkhand,khunti,23.0125,85.2634,Red Loamy,6.1
+jharkhand,koderma,24.4839,85.6865,Red Loamy,6.1
+jharkhand,latehar,23.727,84.462,Red Loamy,6.1
+jharkhand,lohardaga,23.4656,84.6925,Red Loamy,6.1
+jharkhand,pakur,24.5732,87.6825,Red Loamy,6.1
+jharkhand,palamu,24.2271,84.1802,Red Loamy,6.1
+jharkhand,ramgarh,23.621,85.5673,Red Loamy,6.1
+jharkhand,ranchi,23.3287,85.3779,Red Loamy,6.1
+jharkhand,sahibganj,24.9913,87.6797,Red Loamy,6.1
+jharkhand,saraikela-kharsawan,22.8061,85.9568,Red Loamy,6.1
+jharkhand,simdega,22.5905,84.6185,Red Loamy,6.1
+jharkhand,west singhbhum,22.4837,85.563,Red Loamy,6.1
+karnataka,bagalkot,16.1831,75.6759,Red Loamy,6.6
+karnataka,ballari,15.279,76.8173,Red Loamy,6.6
+karnataka,belagavi,16.044,74.7705,Red Loamy,6.6
+karnataka,bengaluru (rural),13.2152,77.5983,Red Loamy,6.6
+karnataka,bengaluru (urban),12.9451,77.6014,Red Loamy,6.6
+karnataka,bidar,17.9617,77.255,Red Loamy,6.6
+karnataka,chamarajanagara,11.9266,76.9216,Red Loamy,6.6
+karnataka,chikkaballapura,13.5471,77.8581,Red Loamy,6.6
+karnataka,chikkamagaluru,13.4783,75.791,Red Loamy,6.6
+karnataka,chitradurga,14.1434,76.4446,Red Loamy,6.6
+karnataka,dakshina kannada,12.8799,75.1611,Red Loamy,6.6
+karnataka,davanagere,14.2974,75.9467,Red Loamy,6.6
+karnataka,dharwad,15.359,75.0999,Red Loamy,6.6
+karnataka,gadag,15.4238,75.6672,Red Loamy,6.6
+karnataka,hassan,12.9867,76.1128,Red Loamy,6.6
+karnataka,haveri,14.7291,75.3815,Red Loamy,6.6
+karnataka,kalaburagi,17.2598,76.9096,Red Loamy,6.6
+karnataka,kodagu,12.4116,75.8421,Red Loamy,6.6
+karnataka,kolara,13.1231,78.2102,Red Loamy,6.6
+karnataka,koppal,15.5769,76.2341,Red Loamy,6.6
+karnataka,mandya,12.636,76.7636,Red Loamy,6.6
+karnataka,mysuru,12.2523,76.4335,Red Loamy,6.6
+karnataka,raichur,16.0979,76.8866,Red Loamy,6.6
+karnataka,ramanagara,12.7397,77.3018,Red Loamy,6.6
+karnataka,shivamogga,14.0737,75.2546,Red Loamy,6.6
+karnataka,tumakuru,13.4259,76.9463,Red Loamy,6.6
+karnataka,udupi,13.4687,74.7939,Red Loamy,6.6
+karnataka,uttara kannada,14.6992,74.6561,Red Loamy,6.6
+karnataka,vijayanagara,14.9163,76.1859,Red Loamy,6.6
+karnataka,vijayapura,16.7367,76.0032,Red Loamy,6.6
+karnataka,yadgir,16.6172,76.9019,Red Loamy,6.6
+kerala,alappuzha,9.4241,76.4431,Laterite,5.6
+kerala,ernakulam,10.0387,76.4215,Laterite,5.6
+kerala,idukki,9.8799,77.012,Laterite,5.6
+kerala,kannur,11.9639,75.4777,Laterite,5.6
+kerala,kasaragod,12.5039,75.0762,Laterite,5.6
+kerala,kollam,8.9659,76.7404,Laterite,5.6
+kerala,kottayam,9.639,76.6168,Laterite,5.6
+kerala,kozhikode,11.4581,75.7972,Laterite,5.6
+kerala,malappuram,11.0499,76.0803,Laterite,5.6
+kerala,palakkad,10.7828,76.5141,Laterite,5.6
+kerala,pathanamthitta,9.2984,76.7432,Laterite,5.6
+kerala,thiruvananthapuram,8.5829,76.9575,Laterite,5.6
+kerala,thrissur,10.5045,76.2088,Laterite,5.6
+kerala,wayanad,11.6933,76.0818,Laterite,5.6
+lakshadweep,lakshadweep,10.3335,73.0221,Alluvial,6.8
+madhya pradesh,agar malwa,23.8149,76.0631,Black,7.3
+madhya pradesh,alirajpur,22.3471,74.3737,Black,7.3
+madhya pradesh,anuppur,23.0637,81.6985,Black,7.3
+madhya pradesh,ashoknagar,24.5945,77.8618,Black,7.3
+madhya pradesh,balaghat,21.8498,80.3287,Black,7.3
+madhya pradesh,barwani,21.8186,74.9835,Black,7.3
+madhya pradesh,betul,21.8764,77.9019,Black,7.3
+madhya pradesh,bhind,26.4121,78.7211,Black,7.3
+madhya pradesh,bhopal,23.4592,77.3883,Black,7.3
+madhya pradesh,burhanpur,21.3589,76.385,Black,7.3
+madhya pradesh,chhatarpur,24.8217,79.6665,Black,7.3
+madhya pradesh,chhindwara,22.1743,78.8905,Black,7.3
+madhya pradesh,damoh,23.8421,79.536,Black,7.3
+madhya pradesh,datia,25.7937,78.5821,Black,7.3
+madhya pradesh,dewas,22.7869,76.4191,Black,7.3
+madhya pradesh,dhar,22.4897,75.1443,Black,7.3
+madhya pradesh,dindori,22.9281,80.997,Black,7.3
+madhya pradesh,guna,24.4985,77.194,Black,7.3
+madhya pradesh,gwalior,26.048,78.1938,Black,7.3
+madhya pradesh,harda,22.2544,77.084,Black,7.3
+madhya pradesh,indore,22.7182,75.775,Black,7.3
+madhya pradesh,jabalpur,23.2561,79.9509,Black,7.3
+madhya pradesh,jhabua,22.8823,74.6678,Black,7.3
+madhya pradesh,katni,23.7388,80.3846,Black,7.3
+madhya pradesh,khandwa,21.9261,76.5131,Black,7.3
+madhya pradesh,khargone,21.9913,75.7764,Black,7.3
+madhya pradesh,maihar,24.2322,80.9689,Black,7.3
+madhya pradesh,mandla,22.6746,80.4564,Black,7.3
+madhya pradesh,mandsaur,24.1698,75.3696,Black,7.3
+madhya pradesh,mauganj,24.7124,81.8339,Black,7.3
+madhya pradesh,morena,26.4139,77.8629,Black,7.3
+madhya pradesh,narmadapuram,22.6425,77.9871,Black,7.3
+madhya pradesh,narsinghpur,22.9558,79.1108,Black,7.3
+madhya pradesh,neemuch,24.586,75.0942,Black,7.3
+madhya pradesh,niwari,25.2875,78.7473,Black,7.3
+madhya pradesh,pandhurna,21.6504,78.6706,Black,7.3
+madhya pradesh,panna,24.4439,80.1989,Black,7.3
+madhya pradesh,raisen,23.2482,78.1627,Black,7.3
+madhya pradesh,rajgarh,23.9066,76.729,Black,7.3
+madhya pradesh,ratlam,23.4894,75.0302,Black,7.3
+madhya pradesh,rewa,24.7734,81.4657,Black,7.3
+madhya pradesh,sagar,23.8395,78.735,Black,7.3
+madhya pradesh,satna,24.6456,80.7983,Black,7.3
+madhya pradesh,sehore,23.0116,77.0871,Black,7.3
+madhya pradesh,seoni,22.3521,79.7029,Black,7.3
+madhya pradesh,shahdol,23.6013,81.4702,Black,7.3
+madhya pradesh,shajapur,23.4004,76.5324,Black,7.3
+madhya pradesh,sheopur,25.7427,76.915,Black,7.3
+madhya pradesh,shivpuri,25.3427,77.7684,Black,7.3
+madhya pradesh,sidhi,24.3308,81.8642,Black,7.3
+madhya pradesh,singrauli,24.2448,82.4616,Black,7.3
+madhya pradesh,tikamgarh,24.8766,79.0015,Black,7.3
+madhya pradesh,ujjain,23.3381,75.6931,Black,7.3
+madhya pradesh,umaria,23.555,80.9247,Black,7.3
+madhya pradesh,vidisha,23.8934,77.8357,Black,7.3
+maharashtra,ahamadnagar,19.2571,74.6571,Black,7.4
+maharashtra,akola,20.809,77.0611,Black,7.4
+maharashtra,amaravati,21.1327,77.6077,Black,7.4
+maharashtra,aurangabad,19.9933,75.2739,Black,7.4
+maharashtra,bhandara,21.099,79.7562,Black,7.4
+maharashtra,bid,18.9539,75.8365,Black,7.4
+maharashtra,buldhana,20.5793,76.4182,Black,7.4
+maharashtra,chandrapur,20.1663,79.4451,Black,7.4
+maharashtra,dhule,21.1114,74.5896,Black,7.4
+maharashtra,gadchiroli,19.9062,80.2138,Black,7.4
+maharashtra,gondia,21.2041,80.2041,Black,7.4
+maharashtra,hingoli,19.6169,77.1158,Black,7.4
+maharashtra,jalgaon,20.9267,75.4702,Black,7.4
+maharashtra,jalna,19.8232,75.9956,Black,7.4
+maharashtra,kolhapur,16.4632,74.1632,Black,7.4
+maharashtra,latur,18.3784,76.7824,Black,7.4
+maharashtra,mumbai city,18.9732,72.8264,Black,7.4
+maharashtra,nagpur,21.1539,79.071,Black,7.4
+maharashtra,nanded,19.095,77.5894,Black,7.4
+maharashtra,nandurbar,21.5686,74.1915,Black,7.4
+maharashtra,nashik,20.2596,73.981,Black,7.4
+maharashtra,palghar,19.7485,72.9718,Black,7.4
+maharashtra,parbhani,19.2582,76.7083,Black,7.4
+maharashtra,pune,18.5755,73.959,Black,7.4
+maharashtra,ratnagiri,17.2604,73.4197,Black,7.4
+maharashtra,raygad,18.5433,73.1861,Black,7.4
+maharashtra,sangli,17.1065,74.6312,Black,7.4
+maharashtra,satara,17.6335,74.057,Black,7.4
+maharashtra,sindhudurg,16.124,73.6977,Black,7.4
+maharashtra,solapur,17.8011,75.5193,Black,7.4
+maharashtra,sub urban mumbai,19.1242,72.8949,Black,7.4
+maharashtra,thane,19.3206,73.2723,Black,7.4
+maharashtra,usmanabad,18.2133,76.0043,Black,7.4
+maharashtra,wardha,20.8028,78.5694,Black,7.4
+maharashtra,washim,20.2711,77.2725,Black,7.4
+maharashtra,yavatmal,20.112,78.1901,Black,7.4
+odisha,anugul,20.9879,84.9167,Red Loamy,6.2
+odisha,balasore (baleshwar),21.509,86.9367,Red Loamy,6.2
+odisha,baragarh,21.1792,83.3282,Red Loamy,6.2
+odisha,baudh (bauda),20.6811,84.1241,Red Loamy,6.2
+odisha,bhadrak,20.9814,86.5875,Red Loamy,6.2
+odisha,bolangir (balangir),20.584,83.1995,Red Loamy,6.2
+odisha,cuttack,20.4446,85.7926,Red Loamy,6.2
+odisha,deogarh,21.4436,84.7824,Red Loamy,6.2
+odisha,dhenkanal,20.8078,85.5545,Red Loamy,6.2
+odisha,gajapati,19.1415,84.1663,Red Loamy,6.2
+odisha,ganjam,19.5482,84.6901,Red Loamy,6.2
+odisha,jagatsinghpur,20.2284,86.3104,Red Loamy,6.2
+odisha,jajapur,20.8179,86.1923,Red Loamy,6.2
+odisha,jharsuguda,21.8313,83.9498,Red Loamy,6.2
+odisha,kalahandi,19.8778,83.1678,Red Loamy,6.2
+odisha,kandhamal,20.1915,84.0818,Red Loamy,6.2
+odisha,kendraparha,20.5458,86.578,Red Loamy,6.2
+odisha,keonjhar (kendujhar),21.5426,85.7738,Red Loamy,6.2
+odisha,khordha,20.0653,85.4863,Red Loamy,6.2
+odisha,koraput,18.8111,82.7669,Red Loamy,6.2
+odisha,malkangiri,18.2913,82.0583,Red Loamy,6.2
+odisha,mayurbhanj,21.9375,86.4938,Red Loamy,6.2
+odisha,nabarangapur,19.5234,82.3684,Red Loamy,6.2
+odisha,nayagarh,20.1992,85.0444,Red Loamy,6.2
+odisha,nuaparha,20.4475,82.6108,Red Loamy,6.2
+odisha,puri,19.9474,85.8467,Red Loamy,6.2
+odisha,rayagarha,19.3999,83.4897,Red Loamy,6.2
+odisha,sambalpur,21.4716,84.2727,Red Loamy,6.2
+odisha,subarnapur,20.9083,83.8256,Red Loamy,6.2
+odisha,sundargarh,22.0819,84.5376,Red Loamy,6.2
+puducherry,karaikal,10.9317,79.7965,Alluvial,6.8
+puducherry,mahe,11.7185,75.5385,Alluvial,6.8
+puducherry,puducherry,11.911,79.732,Alluvial,6.8
+puducherry,yanam,16.7276,82.2129,Alluvial,6.8
+punjab,amritsar,31.7287,74.8956,Alluvial,7.5
+punjab,barnala,30.4042,75.4948,Alluvial,7.5
+punjab,bathinda,30.1802,75.0477,Alluvial,7.5
+punjab,faridkot,30.6376,74.7523,Alluvial,7.5
+punjab,fatehgarh sahib,30.6462,76.3792,Alluvial,7.5
+punjab,fazilka,30.3899,74.1595,Alluvial,7.5
+punjab,firozpur,30.9357,74.704,Alluvial,7.5
+punjab,gurdaspur,31.9378,75.2968,Alluvial,7.5
+punjab,hoshiarpur,31.6421,75.8183,Alluvial,7.5
+punjab,jalandhar,31.2268,75.5496,Alluvial,7.5
+punjab,kapurthala,31.3531,75.3802,Alluvial,7.5
+punjab,ludhiana,30.8277,75.9138,Alluvial,7.5
+punjab,mansa,29.894,75.4381,Alluvial,7.5
+punjab,moga,30.8308,75.1723,Alluvial,7.5
+punjab,pathankot,32.2905,75.5988,Alluvial,7.5
+punjab,patiala,30.3173,76.3994,Alluvial,7.5
+punjab,rupnagar,31.0462,76.4848,Alluvial,7.5
+punjab,sangrur,30.2863,75.8936,Alluvial,7.5
+punjab,sas nagar (sahibzada ajit singh nagar),30.6778,76.7271,Alluvial,7.5
+punjab,shahid bhagat singh nagar,31.106,76.1466,Alluvial,7.5
+punjab,sri muktsar sahib,30.3236,74.533,Alluvial,7.5
+punjab,tarn taran,31.3494,74.8565,Alluvial,7.5
+rajasthan,alwar,27.6197,76.6457,Sandy,7.9
+rajasthan,banswara,23.4389,74.3641,Sandy,7.9
+rajasthan,bundi,25.5051,75.8191,Sandy,7.9
+rajasthan,jhalawar,24.3409,76.2397,Sandy,7.9
+rajasthan,jodhpur,26.5575,72.8916,Sandy,7.9
+rajasthan,kota,25.0963,76.1478,Sandy,7.9
+sikkim,gangtok,27.3268,88.559,Alluvial,6.8
+sikkim,gyalshing,27.3294,88.181,Alluvial,6.8
+sikkim,mangan,27.5496,88.6107,Alluvial,6.8
+sikkim,namchi,27.2269,88.3917,Alluvial,6.8
+tamil nadu,ariyalur,11.1611,79.2567,Red Loamy,6.8
+tamil nadu,chengalpattu,12.5938,79.9964,Red Loamy,6.8
+tamil nadu,chennai,13.0662,80.2272,Red Loamy,6.8
+tamil nadu,coimbatore,10.9115,76.9977,Red Loamy,6.8
+tamil nadu,cuddalore,11.51,79.4799,Red Loamy,6.8
+tamil nadu,dharmapuri,12.1057,78.2791,Red Loamy,6.8
+tamil nadu,dindigul,10.3945,77.8718,Red Loamy,6.8
+tamil nadu,erode,11.4091,77.4831,Red Loamy,6.8
+tamil nadu,kallakkurichi,11.7996,79.0568,Red Loamy,6.8
+tamil nadu,kanchipuram,12.8332,79.8435,Red Loamy,6.8
+tamil nadu,kanniyakumari,8.2501,77.3368,Red Loamy,6.8
+tamil nadu,karur,10.8666,78.1442,Red Loamy,6.8
+tamil nadu,krishnagiri,12.5107,78.1509,Red Loamy,6.8
+tamil nadu,madurai,9.9331,78.0647,Red Loamy,6.8
+tamil nadu,mayiladuthurai,11.1343,79.6925,Red Loamy,6.8
+tamil nadu,nagapattinam,10.6672,79.7527,Red Loamy,6.8
+tamil nadu,namakkal,11.3281,78.1185,Red Loamy,6.8
+tamil nadu,perambalur,11.2688,78.8981,Red Loamy,6.8
+tamil nadu,pudukkottai,10.3029,78.9397,Red Loamy,6.8
+tamil nadu,ramanathapuram,9.4456,78.7265,Red Loamy,6.8
+tamil nadu,ranipet,12.938,79.4615,Red Loamy,6.8
+tamil nadu,salem,11.6769,78.2219,Red Loamy,6.8
+tamil nadu,sivaganga,9.9099,78.5952,Red Loamy,6.8
+tamil nadu,thanjavur,10.6882,79.2578,Red Loamy,6.8
+tamil nadu,the nilgiris,11.4312,76.7033,Red Loamy,6.8
+tamil nadu,theni,9.9203,77.4397,Red Loamy,6.8
+tamil nadu,thiruvallur,13.2424,79.9664,Red Loamy,6.8
+tamil nadu,thiruvarur,10.736,79.5265,Red Loamy,6.8
+tamil nadu,thoothukudi,8.9033,77.9998,Red Loamy,6.8
+tamil nadu,tiruchirappalli,10.8881,78.5845,Red Loamy,6.8
+tamil nadu,tirunelveli,8.6196,77.6375,Red Loamy,6.8
+tamil nadu,tirupathur,12.6216,78.6199,Red Loamy,6.8
+tamil nadu,tiruppur,10.8954,77.3842,Red Loamy,6.8
+tamil nadu,tiruvannamalai,12.4458,79.2315,Red Loamy,6.8
+tamil nadu,vellore,12.9016,78.9819,Red Loamy,6.8
+tamil nadu,viluppuram,12.1183,79.5187,Red Loamy,6.8
+tamil nadu,virudhunagar,9.5096,78.0006,Red Loamy,6.8
+telangana,adilabad,19.5403,78.5733,Red Loamy,6.8
+telangana,bhadradri kothagudem,17.7636,80.7993,Red Loamy,6.8
+telangana,hanumakonda,18.0813,79.5538,Red Loamy,6.8
+telangana,hyderabad,17.3971,78.4756,Red Loamy,6.8
+telangana,jagtial,18.8302,78.8911,Red Loamy,6.8
+telangana,jangoan,17.7544,79.2651,Red Loamy,6.8
+telangana,jayashankar bhupalpalli,18.5064,79.8841,Red Loamy,6.8
+telangana,jogulamba gadwal,16.0649,77.7988,Red Loamy,6.8
+telangana,kamareddy,18.3296,78.016,Red Loamy,6.8
+telangana,karimnagar,18.3923,79.2273,Red Loamy,6.8
+telangana,khammam,17.1668,80.3183,Red Loamy,6.8
+telangana,komarram bheem,19.3622,79.4048,Red Loamy,6.8
+telangana,mahabubabad,17.6632,79.9666,Red Loamy,6.8
+telangana,mahabubnagar,16.7581,77.9764,Red Loamy,6.8
+telangana,mancherial,18.9988,79.5252,Red Loamy,6.8
+telangana,medak,17.9401,78.2519,Red Loamy,6.8
+telangana,medchal_malkajgiri,17.5406,78.5614,Red Loamy,6.8
+telangana,mulugu,18.3009,80.3925,Red Loamy,6.8
+telangana,nagarkurnool,16.4464,78.4562,Red Loamy,6.8
+telangana,nalgonda,16.9113,79.1975,Red Loamy,6.8
+telangana,narayanpet,16.6631,77.5794,Red Loamy,6.8
+telangana,nirmal,19.0902,78.2399,Red Loamy,6.8
+telangana,nizamabad,18.714,78.1631,Red Loamy,6.8
+telangana,peddapalli,18.614,79.4606,Red Loamy,6.8
+telangana,rajanna sircilla,18.4083,78.7713,Red Loamy,6.8
+telangana,ranga reddy,17.1717,78.3796,Red Loamy,6.8
+telangana,sangareddy,17.7916,77.8808,Red Loamy,6.8
+telangana,siddipet,17.9897,78.8193,Red Loamy,6.8
+telangana,suriyapet,17.118,79.7345,Red Loamy,6.8
+telangana,vikarabad,17.2501,77.7548,Red Loamy,6.8
+telangana,wanparti,16.3083,78.0205,Red Loamy,6.8
+telangana,warangal,17.8859,79.7563,Red Loamy,6.8
+telangana,yadadri bhuvanagiri,17.4695,78.9818,Red Loamy,6.8
+uttarakhand,almora,29.6896,79.4945,Alluvial,6.6
+uttarakhand,bageshwar,29.8725,79.8176,Alluvial,6.6
+uttarakhand,chamoli,30.2317,79.3636,Alluvial,6.6
+uttarakhand,champawat,29.3393,80.0696,Alluvial,6.6
+uttarakhand,dehradun,30.5002,77.9671,Alluvial,6.6
+uttarakhand,haridwar,29.833,77.9534,Alluvial,6.6
+uttarakhand,nainital,29.3421,79.4741,Alluvial,6.6
+uttarakhand,pauri garhwal,29.9484,78.7946,Alluvial,6.6
+uttarakhand,pithoragarh,29.7739,80.1753,Alluvial,6.6
+uttarakhand,rudraprayag,30.3895,79.0159,Alluvial,6.6
+uttarakhand,tehri garhwal,30.3713,78.4817,Alluvial,6.6
+uttarakhand,udham singh nagar,29.0758,79.3574,Alluvial,6.6
+uttarakhand,uttarkashi,30.8069,78.2699,Alluvial,6.6
+uttarpradesh,agra,27.0121,78.1731,Alluvial,6.8
+uttarpradesh,aligarh,27.924,78.0883,Alluvial,6.8
+uttarpradesh,ambedkarnagar,26.4206,82.6908,Alluvial,6.8
+uttarpradesh,amethi,26.3087,81.6955,Alluvial,6.8
+uttarpradesh,amroha,28.8476,78.3876,Alluvial,6.8
+uttarpradesh,auraiya,26.6492,79.4675,Alluvial,6.8
+uttarpradesh,ayodhya,26.6502,82.0198,Alluvial,6.8
+uttarpradesh,azamgarh,26.0557,83.0794,Alluvial,6.8
+uttarpradesh,baghpat,29.0335,77.3168,Alluvial,6.8
+uttarpradesh,bahraich,27.5802,81.5579,Alluvial,6.8
+uttarpradesh,ballia,25.8717,84.0575,Alluvial,6.8
+uttarpradesh,balrampur,27.4293,82.3754,Alluvial,6.8
+uttarpradesh,banda,25.4355,80.5581,Alluvial,6.8
+uttarpradesh,barabanki,26.9516,81.3252,Alluvial,6.8
+uttarpradesh,bareilly,28.4504,79.4449,Alluvial,6.8
+uttarpradesh,basti,26.814,82.6218,Alluvial,6.8
+uttarpradesh,bhadohi,25.347,82.4905,Alluvial,6.8
+uttarpradesh,bijnor,29.364,78.3751,Alluvial,6.8
+uttarpradesh,budaun,28.0851,79.0506,Alluvial,6.8
+uttarpradesh,bulandshahr,28.3553,78.0146,Alluvial,6.8
+uttarpradesh,chandauli,25.2089,83.26,Alluvial,6.8
+uttarpradesh,chitrakoot,25.2496,81.0929,Alluvial,6.8
+uttarpradesh,deoria,26.4181,83.8357,Alluvial,6.8
+uttarpradesh,etah,27.5179,78.7394,Alluvial,6.8
+uttarpradesh,etawah,26.7602,79.0767,Alluvial,6.8
+uttarpradesh,farrukhabad,27.4272,79.476,Alluvial,6.8
+uttarpradesh,fatehpur,25.893,80.8508,Alluvial,6.8
+uttarpradesh,firozabad,27.1762,78.5217,Alluvial,6.8
+uttarpradesh,gautambudhnagar,28.4062,77.5517,Alluvial,6.8
+uttarpradesh,gazipur,25.6367,83.5562,Alluvial,6.8
+uttarpradesh,ghaziabad,28.7659,77.4701,Alluvial,6.8
+uttarpradesh,gonda,27.1028,82.0582,Alluvial,6.8
+uttarpradesh,gorakhpur,26.6086,83.3342,Alluvial,6.8
+uttarpradesh,hamirpur,25.7516,79.8547,Alluvial,6.8
+uttarpradesh,hapur,28.7193,77.883,Alluvial,6.8
+uttarpradesh,hardoi,27.3452,80.1308,Alluvial,6.8
+uttarpradesh,hathras,27.5896,78.1392,Alluvial,6.8
+uttarpradesh,jalaun,26.1332,79.3467,Alluvial,6.8
+uttarpradesh,jaunpur,25.7527,82.5841,Alluvial,6.8
+uttarpradesh,jhansi,25.5266,78.9449,Alluvial,6.8
+uttarpradesh,kannauj,27.0387,79.6901,Alluvial,6.8
+uttarpradesh,kanpur,26.4363,80.2022,Alluvial,6.8
+uttarpradesh,kanpur dehat,26.4319,79.8427,Alluvial,6.8
+uttarpradesh,kasganj,27.7637,78.8295,Alluvial,6.8
+uttarpradesh,kaushambi,25.503,81.4219,Alluvial,6.8
+uttarpradesh,kheri,28.0266,80.6052,Alluvial,6.8
+uttarpradesh,kushinagar,26.8416,83.9318,Alluvial,6.8
+uttarpradesh,lalitpur,24.6441,78.5574,Alluvial,6.8
+uttarpradesh,lucknow,26.8698,80.9025,Alluvial,6.8
+uttarpradesh,maharajganj,27.199,83.5302,Alluvial,6.8
+uttarpradesh,mahoba,25.3476,79.6608,Alluvial,6.8
+uttarpradesh,mainpuri,27.191,79.0714,Alluvial,6.8
+uttarpradesh,mathura,27.5991,77.6642,Alluvial,6.8
+uttarpradesh,mau,26.0354,83.5429,Alluvial,6.8
+uttarpradesh,meerut,29.0355,77.7895,Alluvial,6.8
+uttarpradesh,mirzapur,25.0644,82.6256,Alluvial,6.8
+uttarpradesh,moradabad,28.8816,78.7997,Alluvial,6.8
+uttarpradesh,muzaffarnagar,29.4148,77.7322,Alluvial,6.8
+uttarpradesh,pilibhit,28.4972,79.9432,Alluvial,6.8
+uttarpradesh,pratapgarh,25.8814,81.8656,Alluvial,6.8
+uttarpradesh,prayagraj,25.359,81.9787,Alluvial,6.8
+uttarpradesh,raibeareli,26.1766,81.1823,Alluvial,6.8
+uttarpradesh,rampur,28.8052,79.1041,Alluvial,6.8
+uttarpradesh,saharanpur,29.9343,77.5235,Alluvial,6.8
+uttarpradesh,sambhal,28.4547,78.5575,Alluvial,6.8
+uttarpradesh,santkabirnagar,26.7925,83.0287,Alluvial,6.8
+uttarpradesh,shahjahanpur,27.9569,79.8301,Alluvial,6.8
+uttarpradesh,shamli,29.5103,77.2742,Alluvial,6.8
+uttarpradesh,shrawasti,27.693,81.873,Alluvial,6.8
+uttarpradesh,siddharthnagar,27.248,82.8752,Alluvial,6.8
+uttarpradesh,sitapur,27.5148,80.8329,Alluvial,6.8
+uttarpradesh,sonbhadra,24.5445,83.076,Alluvial,6.8
+uttarpradesh,sultanpur,26.2504,82.2054,Alluvial,6.8
+uttarpradesh,unnao,26.6071,80.5651,Alluvial,6.8
+uttarpradesh,varanasi,25.3898,82.8809,Alluvial,6.8
+west bengal,alipurduar,26.6057,89.4584,Alluvial,6.5
+west bengal,bankura,23.134,87.1229,Alluvial,6.5
+west bengal,birbhum,23.9323,87.6512,Alluvial,6.5
+west bengal,dakshin dinajpur,25.3648,88.5893,Alluvial,6.5
+west bengal,darjiling,26.7944,88.2784,Alluvial,6.5
+west bengal,howrah,22.5235,88.0481,Alluvial,6.5
+west bengal,hugli,22.8893,88.0849,Alluvial,6.5
+west bengal,jalpaiguri,26.6857,88.8186,Alluvial,6.5
+west bengal,jhargram,22.3832,86.9748,Alluvial,6.5
+west bengal,kalimpong,27.0357,88.6027,Alluvial,6.5
+west bengal,koch bihar,26.2811,89.3195,Alluvial,6.5
+west bengal,kolkata,22.5329,88.364,Alluvial,6.5
+west bengal,maldah,25.1434,88.129,Alluvial,6.5
+west bengal,murshidabad,24.1879,88.1784,Alluvial,6.5
+west bengal,nadia,23.437,88.5215,Alluvial,6.5
+west bengal,north twenty-four parganas,22.7714,88.708,Alluvial,6.5
+west bengal,paschim bardhaman,23.681,87.1698,Alluvial,6.5
+west bengal,paschim medinipur,22.4446,87.4179,Alluvial,6.5
+west bengal,purba bardhaman,23.3369,87.9876,Alluvial,6.5
+west bengal,purba medinipur,22.0157,87.751,Alluvial,6.5
+west bengal,puruliya,23.2894,86.4486,Alluvial,6.5
+west bengal,south twenty-four parganas,22.2126,88.3794,Alluvial,6.5
+west bengal,uttar dinajpur,25.8251,88.1481,Alluvial,6.5

@@ -1,0 +1,27 @@
+apy_crop,display_name,min_days,max_days,water_need_mm,opt_temp_c,cost_per_acre_inr,borewell_extra_inr,fallback_price_inr_q,crop_family,is_msp,agmarknet_name
+moong(green gram),Green Gram (Moong),60,75,350,28,11500,1500,8500,legume,true,Green Gram (Moong)
+urad,Black Gram (Urad),70,85,380,28,12000,1500,7400,legume,true,Black Gram (Urd Beans)
+tomato,Tomato,75,100,600,25,42000,3500,1800,solanaceae,false,Tomato
+potato,Potato,80,105,500,20,38000,3000,1600,solanaceae,false,Potato
+bajra,Pearl Millet (Bajra),80,95,350,30,10500,1500,2625,cereal,true,Bajra(Pearl Millet/Cumbu)
+sesamum,Sesame (Til),80,95,400,29,11000,1500,9267,oilseed,true,"Sesamum(Sesame,Gingelly,Til)"
+maize,Maize,90,110,550,27,16500,2200,2225,cereal,true,Maize
+ragi,Finger Millet (Ragi),95,115,400,26,12500,1500,4290,cereal,true,Ragi (Finger Millet)
+sunflower,Sunflower,90,110,450,26,15500,2000,7280,oilseed,true,Sunflower
+soyabean,Soybean,95,110,500,26,16000,1800,4892,legume,true,Soyabean
+groundnut,Groundnut,100,120,500,28,19500,2200,6783,legume,true,Groundnut
+jowar,Sorghum (Jowar),100,115,400,28,12000,1500,3371,cereal,true,Jowar(Sorghum)
+gram,Chickpea (Chana),100,120,350,22,14500,1800,5650,legume,true,Bengal Gram(Gram)(Whole)
+onion,Onion,100,130,550,24,36000,3000,2100,allium,false,Onion
+coriander,Coriander,90,115,400,22,16000,2000,7500,spice,false,Coriander(Leaves)
+rapeseed &mustard,Mustard,110,130,350,20,14000,1800,5950,oilseed,true,Mustard
+rice,Paddy (Rice),115,140,1100,28,26000,4000,2300,cereal,true,Paddy(Dhan)(Common)
+wheat,Wheat,115,135,450,20,21000,3000,2425,cereal,true,Wheat
+garlic,Garlic,125,150,500,20,45000,3200,6500,allium,false,Garlic
+dry chillies,Dry Chillies,130,160,600,27,48000,3500,13500,solanaceae,false,Dry Chillies
+arhar/tur,Pigeon Pea (Tur/Arhar),140,170,500,28,16500,2000,7550,legume,true,Arhar (Tur/Red Gram)(Whole)
+cotton(lint),Cotton,150,180,700,30,25500,3000,7121,malvaceae,true,Cotton
+ginger,Ginger,210,240,1200,26,75000,5000,5500,rhizome,false,Ginger(Green)
+turmeric,Turmeric,210,250,1200,27,68000,4500,9500,rhizome,false,Turmeric
+banana,Banana,300,360,1500,28,72000,7000,1800,musaceae,false,Banana
+sugarcane,Sugarcane,300,365,1800,29,65000,8000,340,grass,true,Sugarcane

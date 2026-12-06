@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Smart Crop Profit Predictor</title>
+  <style>
+    :root { --primary: #1b6e35; --primary-dark: #135026; --bg: #f4f7f4; --card: #ffffff; --border: #d8e2d8; --text: #1c281c; --muted: #5a6b5a; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem 1rem 3rem; }
+    .container { max-width: 920px; margin: 0 auto; }
+    header { margin-bottom: 1.5rem; }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.65rem; color: var(--primary-dark); }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .full { grid-column: 1 / -1; position: relative; }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.35rem; color: #2c3e2c; }
+    input, select { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid #c3d1c3; border-radius: 8px; font-size: 0.95rem; background: #fff; }
+    input:focus, select:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); z-index: 20; max-height: 240px; overflow-y: auto; display: none; }
+    .autocomplete-item { padding: 0.65rem 0.85rem; cursor: pointer; border-bottom: 1px solid #eef3ee; font-size: 0.9rem; }
+    .autocomplete-item:hover { background: #edf7ef; }
+    .autocomplete-item small { color: var(--muted); display: block; font-size: 0.78rem; }
+
+    .soil-pill { display: none; margin-top: 0.5rem; padding: 0.45rem 0.75rem; background: #eaf5ed; color: var(--primary-dark); border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+
+    button { width: 100%; margin-top: 1.2rem; padding: 0.85rem; background: var(--primary); color: #fff; font-size: 1rem; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { background: #8fb89b; cursor: not-allowed; }
+
+    .summary-bar { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.9rem 1rem; background: #eef6f0; border-radius: 8px; font-size: 0.88rem; margin-bottom: 1.2rem; }
+    .crop-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; margin-bottom: 0.9rem; background: #fff; }
+    .crop-card.top-pick { border: 2px solid var(--primary); background: #fbfefb; }
+    .crop-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .crop-title { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); }
+    .profit-main { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; font-size: 0.86rem; color: #334233; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+    .badge-low { background: #e1f5e6; color: #145a28; }
+    .badge-high { background: #fff3cd; color: #856404; }
+    .note { margin-top: 0.5rem; font-size: 0.82rem; color: #475947; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Crop Profit Predictor</h1>
+      <p>ML yield prediction + regional economics + exact sowing window across 496,000+ Indian villages</p>
+    </header>
+
+    <div class="card">
+      <div class="grid">
+        <div class="full">
+          <label for="villageInput">Search Your Village (Type at least 2 letters)</label>
+          <input id="villageInput" type="text" placeholder="e.g., Cheluru, Chikkaballapura..." autocomplete="off" />
+          <div id="autocompleteList" class="autocomplete-list"></div>
+          <div id="soilPill" class="soil-pill"></div>
+        </div>
+
+        <div>
+          <label for="acres">Land Area (Acres)</label>
+          <input id="acres" type="number" step="0.5" min="0.5" value="2" />
+        </div>
+
+        <div>
+          <label for="irrigation">Water Source</label>
+          <select id="irrigation">
+            <option value="rainfed">Rainfed Only</option>
+            <option value="borewell">Borewell / Irrigated</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="month">Planting Month</label>
+          <select id="month">
+            <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+            <option value="4">April</option><option value="5">May</option><option value="6" selected>June (Kharif)</option>
+            <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+            <option value="10">October (Rabi)</option><option value="11">November</option><option value="12">December</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="maxDays">Max Crop Duration (Days, optional)</label>
+          <input id="maxDays" type="number" min="50" max="365" placeholder="e.g., 120 (blank = any)" />
+        </div>
+
+        <div>
+          <label for="prevCrop">Previous Crop Grown</label>
+          <select id="prevCrop">
+            <option value="none">None / Fallow</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="maxBudget">Maximum Budget (₹, optional)</label>
+          <input id="maxBudget" type="number" step="1000" min="5000" placeholder="e.g., 60000 (blank = any)" />
+        </div>
+      </div>
+
+      <button id="predictBtn" onclick="runPrediction()">Predict Most Profitable Crops</button>
+    </div>
+
+    <div id="resultsContainer" style="display:none;"></div>
+  </div>
+
+  <script>
+    let selectedVillage = null;
+    let debounceTimer = null;
+
+    // Load previous-crop dropdown on startup
+    fetch("/api/crops")
+      .then(r => r.json())
+      .then(crops => {
+        const sel = document.getElementById("prevCrop");
+        crops.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.apy_crop;
+          opt.textContent = c.display_name;
+          sel.appendChild(opt);
+        });
+      });
+
+    // Village autocomplete
+    const vInput = document.getElementById("villageInput");
+    const vList = document.getElementById("autocompleteList");
+    const soilPill = document.getElementById("soilPill");
+
+    vInput.addEventListener("input", () => {
+      selectedVillage = null;
+      soilPill.style.display = "none";
+      const q = vInput.value.trim();
+      clearTimeout(debounceTimer);
+      if (q.length < 2) { vList.style.display = "none"; return; }
+
+      debounceTimer = setTimeout(async () => {
+        const res = await fetch(`/api/villages?q=${encodeURIComponent(q)}&limit=8`);
+        const items = await res.json();
+        if (!items.length) { vList.style.display = "none"; return; }
+
+        vList.innerHTML = items.map((item, idx) => `
+          <div class="autocomplete-item" data-idx="${idx}">
+            <strong>${item.label}</strong>
+            <small>Soil: ${item.soil_type} (pH ${item.avg_ph})</small>
+          </div>
+        `).join("");
+        vList.style.display = "block";
+
+        vList.querySelectorAll(".autocomplete-item").forEach(el => {
+          el.addEventListener("click", () => {
+            selectedVillage = items[el.dataset.idx];
+            vInput.value = selectedVillage.label;
+            vList.style.display = "none";
+            soilPill.textContent = `Detected Soil: ${selectedVillage.soil_type} | Avg pH: ${selectedVillage.avg_ph} | Coordinates: ${selectedVillage.lat}, ${selectedVillage.lon}`;
+            soilPill.style.display = "block";
+          });
+        });
+      }, 220);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".full")) vList.style.display = "none";
+    });
+
+    async function runPrediction() {
+      if (!selectedVillage) {
+        alert("Please type and select a village first.");
+        return;
+      }
+
+      const btn = document.getElementById("predictBtn");
+      const out = document.getElementById("resultsContainer");
+      btn.disabled = true;
+      btn.textContent = "Analyzing soil, weather, and yields...";
+      out.style.display = "block";
+      out.innerHTML = `<div class="card">Running LightGBM model and fetching seasonal weather...</div>`;
+
+      const maxDaysVal = document.getElementById("maxDays").value;
+      const maxBudgetVal = document.getElementById("maxBudget").value;
+
+      const payload = {
+        village: selectedVillage.village,
+        district: selectedVillage.district,
+        state: selectedVillage.state,
+        lat: selectedVillage.lat,
+        lon: selectedVillage.lon,
+        soil_type: selectedVillage.soil_type,
+        avg_ph: selectedVillage.avg_ph,
+        acres: parseFloat(document.getElementById("acres").value),
+        irrigation: document.getElementById("irrigation").value,
+        planting_month: parseInt(document.getElementById("month").value),
+        max_duration_days: maxDaysVal ? parseInt(maxDaysVal) : null,
+        previous_crop: document.getElementById("prevCrop").value,
+        max_budget: maxBudgetVal ? parseFloat(maxBudgetVal) : null
+      };
+
+      try {
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        const summary = `
+          <div class="summary-bar">
+            <div><strong>Location:</strong> ${data.location.village}, ${data.location.district}</div>
+            <div><strong>Soil:</strong> ${data.location.soil_type} (pH ${data.location.avg_ph})</div>
+            <div><strong>4-Month Weather:</strong> ${data.weather.season_rainfall_mm} mm rain, ${data.weather.avg_temp_c}°C</div>
+          </div>`;
+
+        if (!data.recommendations.length) {
+          out.innerHTML = `<div class="card">${summary}<p>${data.message}</p></div>`;
+          return;
+        }
+
+        const cards = data.recommendations.map((r, i) => {
+          const badgeClass = r.price_risk.startsWith("Low") ? "badge-low" : "badge-high";
+          return `
+            <div class="crop-card ${i === 0 ? "top-pick" : ""}">
+              <div class="crop-header">
+                <div>
+                  <span class="crop-title">${i + 1}. ${r.crop}</span>
+                  <span class="badge ${badgeClass}">${r.price_risk}</span>
+                </div>
+                <div class="profit-main">Est. Profit: ₹${r.expected_net_profit_inr.toLocaleString("en-IN")}</div>
+              </div>
+              <div class="metrics">
+                <div><strong>Best Sowing:</strong> ${r.sowing_window} (${r.sowing_week})</div>
+                <div><strong>Duration:</strong> ${r.duration_days}</div>
+                <div><strong>Harvest Month:</strong> ${r.harvest_month}</div>
+                <div><strong>Est. Yield:</strong> ${r.expected_yield_q} quintals</div>
+                <div><strong>Est. Cost:</strong> ₹${r.estimated_cost_inr.toLocaleString("en-IN")}</div>
+                <div><strong>Rate:</strong> ₹${r.price_per_q.toLocaleString("en-IN")}/q</div>
+              </div>
+              <div class="note">
+                Profit Range: ₹${r.profit_range_low_inr.toLocaleString("en-IN")} – ₹${r.profit_range_high_inr.toLocaleString("en-IN")}
+                | Sowing tip: ${r.sowing_reason}
+                ${r.rotation_note ? ` | <strong>${r.rotation_note}</strong>` : ""}
+              </div>
+            </div>`;
+        }).join("");
+
+        out.innerHTML = `<div class="card">${summary}${cards}</div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="card">Error connecting to backend API: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Predict Most Profitable Crops";
+      }
+    }
+  </script>
+</body>
+</html>

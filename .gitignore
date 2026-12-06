@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+.vscode/
+
+data/processed/weather_cache.csv
