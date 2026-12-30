@@ -1,6 +1,42 @@
+# Byte-compiled / Python caches
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
 
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Packaging / builds
+build/
+dist/
+*.egg-info/
+
+# IDEs & OS files
 .vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
 
+# Generated / temporary caches & raw shapefiles
 data/processed/weather_cache.csv
+data/raw/*.parquet

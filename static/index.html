@@ -1106,6 +1106,15 @@
 
     const FALLBACK_FARM_PHOTO = "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80";
 
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     async function getCropPhotoUrl(cropDisplayName) {
       const key = cropDisplayName.toLowerCase().trim();
       if (DIRECT_CROP_PHOTOS[key]) return DIRECT_CROP_PHOTOS[key];
@@ -1117,8 +1126,12 @@
         if (!res.ok) throw new Error();
         const data = await res.json();
         const candidate = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source);
-        // Never use SVG diagrams or broken URLs
-        if (candidate && !candidate.toLowerCase().endsWith(".svg")) {
+        // Only allow HTTPS image URLs and never SVG diagrams
+        if (
+          typeof candidate === "string" &&
+          candidate.startsWith("https://") &&
+          !candidate.toLowerCase().endsWith(".svg")
+        ) {
           cropImageCache[key] = candidate;
           return candidate;
         }
@@ -1205,9 +1218,9 @@
       vList.style.display = "none";
       clearBtn.style.display = "flex";
       passport.innerHTML = `
-        <span>SOIL: <strong>${item.soil_type}</strong></span>
-        <span>AVG pH: <strong>${item.avg_ph}</strong></span>
-        <span>COORDS: <strong>${item.lat}, ${item.lon}</strong></span>
+        <span>SOIL: <strong>${escapeHtml(item.soil_type)}</strong></span>
+        <span>AVG pH: <strong>${escapeHtml(item.avg_ph)}</strong></span>
+        <span>COORDS: <strong>${escapeHtml(item.lat)}, ${escapeHtml(item.lon)}</strong></span>
       `;
       passport.style.display = "flex";
     }
@@ -1237,13 +1250,13 @@
           if (!acItems.length) { vList.style.display = "none"; return; }
           vList.innerHTML = acItems.map((item, idx) => `
             <div class="autocomplete-item" data-idx="${idx}">
-              <div><strong>${item.label}</strong><small>${item.lat}, ${item.lon}</small></div>
-              <span class="ac-badge">${item.soil_type} · pH ${item.avg_ph}</span>
+              <div><strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.lat)}, ${escapeHtml(item.lon)}</small></div>
+              <span class="ac-badge">${escapeHtml(item.soil_type)} · pH ${escapeHtml(item.avg_ph)}</span>
             </div>
           `).join("");
           vList.style.display = "block";
           vList.querySelectorAll(".autocomplete-item").forEach(el => {
-            el.addEventListener("click", () => selectVillage(acItems[el.dataset.idx]));
+            el.addEventListener("click", () => selectVillage(acItems[Number(el.dataset.idx)]));
           });
         } catch { vList.style.display = "none"; }
       }, 180);
@@ -1294,15 +1307,15 @@
 
       const summaryHtml = `
         <div class="summary-strip">
-          <div class="summary-tile"><small>Location</small><strong>${data.location.village}, ${data.location.district}</strong></div>
-          <div class="summary-tile"><small>Soil Profile</small><strong>${data.location.soil_type} (pH ${data.location.avg_ph})</strong></div>
-          <div class="summary-tile"><small>4-Month Rainfall</small><strong>${data.weather.season_rainfall_mm} mm</strong></div>
-          <div class="summary-tile"><small>Avg Growing Temp</small><strong>${data.weather.avg_temp_c}&deg;C</strong></div>
+          <div class="summary-tile"><small>Location</small><strong>${escapeHtml(data.location.village)}, ${escapeHtml(data.location.district)}</strong></div>
+          <div class="summary-tile"><small>Soil Profile</small><strong>${escapeHtml(data.location.soil_type)} (pH ${escapeHtml(data.location.avg_ph)})</strong></div>
+          <div class="summary-tile"><small>4-Month Rainfall</small><strong>${escapeHtml(data.weather.season_rainfall_mm)} mm</strong></div>
+          <div class="summary-tile"><small>Avg Growing Temp</small><strong>${escapeHtml(data.weather.avg_temp_c)}&deg;C</strong></div>
         </div>
       `;
 
       if (!data.recommendations.length) {
-        out.innerHTML = `${summaryHtml}<div class="empty-state"><h3>No matching crops</h3><p>${data.message}</p></div>`;
+        out.innerHTML = `${summaryHtml}<div class="empty-state"><h3>No matching crops</h3><p>${escapeHtml(data.message)}</p></div>`;
         return;
       }
 
@@ -1355,43 +1368,43 @@
           <article class="crop-card ${i === 0 ? 'top-pick' : ''}">
             <div class="card-glare"></div>
             <div class="card-media">
-              <img id="crop-img-${i}" src="${FALLBACK_FARM_PHOTO}" alt="${r.crop}" loading="lazy" onerror="this.src='${FALLBACK_FARM_PHOTO}'" />
+              <img id="crop-img-${i}" src="${FALLBACK_FARM_PHOTO}" alt="${escapeHtml(r.crop)}" loading="lazy" onerror="this.src='${FALLBACK_FARM_PHOTO}'" />
               <div class="card-top-bar">
                 <span class="rank-chip">${i === 0 ? '#1 TOP PICK' : `#${i + 1}`}</span>
-                <span class="risk-chip ${riskClass}">${r.price_risk}</span>
+                <span class="risk-chip ${riskClass}">${escapeHtml(r.price_risk)}</span>
               </div>
             </div>
 
             <div class="card-dock">
               <div class="dock-header">
-                <h2 class="crop-title">${r.crop}</h2>
+                <h2 class="crop-title">${escapeHtml(r.crop)}</h2>
                 <div class="profit-col">
                   <small>Est. Net Profit</small>
-                  <div class="profit-num">&#8377;${r.expected_net_profit_inr.toLocaleString("en-IN")}</div>
-                  <span class="roi-badge">${r.roi >= 0 ? '+' : ''}${r.roi}% ROI</span>
+                  <div class="profit-num">&#8377;${Number(r.expected_net_profit_inr).toLocaleString("en-IN")}</div>
+                  <span class="roi-badge">${r.roi >= 0 ? '+' : ''}${escapeHtml(r.roi)}% ROI</span>
                 </div>
               </div>
 
               <div class="metrics-grid">
-                <div class="metric-cell"><small>Best Sowing</small><strong>${r.sowing_window}</strong></div>
-                <div class="metric-cell"><small>Duration</small><strong>${r.duration_days}</strong></div>
-                <div class="metric-cell"><small>Harvest</small><strong>${r.harvest_month}</strong></div>
-                <div class="metric-cell"><small>Est. Yield</small><strong>${r.expected_yield_q} q</strong></div>
-                <div class="metric-cell"><small>Input Cost</small><strong>&#8377;${r.estimated_cost_inr.toLocaleString("en-IN")}</strong></div>
-                <div class="metric-cell"><small>Mandi Rate</small><strong>&#8377;${r.price_per_q.toLocaleString("en-IN")}/q</strong></div>
+                <div class="metric-cell"><small>Best Sowing</small><strong>${escapeHtml(r.sowing_window)}</strong></div>
+                <div class="metric-cell"><small>Duration</small><strong>${escapeHtml(r.duration_days)}</strong></div>
+                <div class="metric-cell"><small>Harvest</small><strong>${escapeHtml(r.harvest_month)}</strong></div>
+                <div class="metric-cell"><small>Est. Yield</small><strong>${escapeHtml(r.expected_yield_q)} q</strong></div>
+                <div class="metric-cell"><small>Input Cost</small><strong>&#8377;${Number(r.estimated_cost_inr).toLocaleString("en-IN")}</strong></div>
+                <div class="metric-cell"><small>Mandi Rate</small><strong>&#8377;${Number(r.price_per_q).toLocaleString("en-IN")}/q</strong></div>
               </div>
 
               <div class="range-wrap">
                 <div class="range-labels">
-                  <span>Low: &#8377;${r.profit_range_low_inr.toLocaleString("en-IN")}</span>
-                  <span>High: &#8377;${r.profit_range_high_inr.toLocaleString("en-IN")}</span>
+                  <span>Low: &#8377;${Number(r.profit_range_low_inr).toLocaleString("en-IN")}</span>
+                  <span>High: &#8377;${Number(r.profit_range_high_inr).toLocaleString("en-IN")}</span>
                 </div>
                 <div class="range-bar"><div class="range-fill" style="width:${fillPct}%"></div></div>
               </div>
 
               <div class="dock-notes">
-                <span><strong>Sowing:</strong> ${r.sowing_week} &mdash; ${r.sowing_reason}</span>
-                ${r.rotation_note ? `<span class="${rotClass}">${r.rotation_note}</span>` : ""}
+                <span><strong>Sowing:</strong> ${escapeHtml(r.sowing_week)} &mdash; ${escapeHtml(r.sowing_reason)}</span>
+                ${r.rotation_note ? `<span class="${rotClass}">${escapeHtml(r.rotation_note)}</span>` : ""}
               </div>
             </div>
           </article>
@@ -1483,7 +1496,7 @@
         renderResults();
       } catch (err) {
         clearInterval(loaderInterval);
-        out.innerHTML = `<div class="empty-state"><h3>Connection Error</h3><p>${err.message}</p></div>`;
+        out.innerHTML = `<div class="empty-state"><h3>Connection Error</h3><p>${escapeHtml(err.message)}</p></div>`;
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<span>Run Profit &amp; Yield Simulation</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;

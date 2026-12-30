@@ -1,0 +1,11 @@
+[project]
+name = "smart-crop-ml"
+version = "2.1.0"
+description = "KrishiAI: ML-powered crop yield, sowing window, and net profit recommendation platform for Indian farmland."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

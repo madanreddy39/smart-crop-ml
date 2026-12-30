@@ -1,6 +1,8 @@
 import os
+import re
 import json
 import sqlite3
+from collections import OrderedDict
 from datetime import date
 from typing import Optional
 
@@ -8,7 +10,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import requests
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -59,14 +61,29 @@ if os.path.exists(TRAINING_DATA_PATH):
 
     STATE_VALID_CROPS = _tdf.groupby("state")["crop"].apply(set).to_dict()
     DISTRICT_VALID_CROPS = _tdf.groupby(["state", "district"])["crop"].apply(set).to_dict()
+    del _tdf
 else:
     STATE_VALID_CROPS = {}
     DISTRICT_VALID_CROPS = {}
 
-# Multi-year orchard crops (3-7 years to bear fruit) excluded from seasonal rankings by default
-PERENNIAL_CROPS = {"arecanut", "cashewnut", "cardamom", "black pepper"}
+app = FastAPI(
+    title="KrishiAI — India Smart Crop Profit Predictor",
+    description="ML-powered crop yield, sowing window, and net profit recommendation API for Indian villages.",
+    version="2.1.0",
+)
 
-app = FastAPI(title="India Smart Crop Profit Predictor")
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    response.headers["Content-Security-Policy"] = (
+        "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    )
+    return response
 
 # --- Load Artifacts Once at Startup ---
 model = joblib.load(MODEL_PATH)
@@ -82,38 +99,41 @@ crop_meta_df = pd.read_csv(CROP_META_PATH)
 crop_meta_df["apy_crop"] = crop_meta_df["apy_crop"].astype(str).str.strip().str.lower()
 crop_meta_df = crop_meta_df[crop_meta_df["apy_crop"].isin(TRAINED_CROPS)].copy()
 
-TRAINING_DATA_PATH = "data/processed/training_data.csv"
-
-if os.path.exists(TRAINING_DATA_PATH):
-    _tdf = pd.read_csv(TRAINING_DATA_PATH, usecols=["state", "crop"]).drop_duplicates()
-    STATE_VALID_CROPS = _tdf.groupby("state")["crop"].apply(set).to_dict()
-else:
-    STATE_VALID_CROPS = {}
-
 if os.path.exists(HORT_META_PATH):
     hort_meta_df = pd.read_csv(HORT_META_PATH)
     hort_meta_df["crop_id"] = hort_meta_df["crop_id"].astype(str).str.strip().str.lower()
 else:
     hort_meta_df = pd.DataFrame()
 
-# In-memory weather cache to avoid repeated Open-Meteo calls during the same session
-WEATHER_SESSION_CACHE: dict[tuple, dict] = {}
+# Bounded in-memory caches to prevent unbounded memory growth
+MAX_WEATHER_CACHE_SIZE = 512
+MAX_PRICE_CACHE_SIZE = 1024
+WEATHER_SESSION_CACHE: OrderedDict[tuple, dict] = OrderedDict()
+PRICE_SESSION_CACHE: OrderedDict[tuple, Optional[float]] = OrderedDict()
+HTTP_SESSION = requests.Session()
+
+
+def _cache_set(cache: OrderedDict, key: tuple, value, max_size: int) -> None:
+    cache[key] = value
+    cache.move_to_end(key)
+    while len(cache) > max_size:
+        cache.popitem(last=False)
 
 
 class PredictRequest(BaseModel):
-    village: str
-    district: str
-    state: str
-    lat: float
-    lon: float
-    soil_type: str = "Red Loamy"
-    avg_ph: float = 6.8
-    acres: float = Field(1.0, gt=0)
+    village: str = Field(..., min_length=1, max_length=120)
+    district: str = Field(..., min_length=1, max_length=120)
+    state: str = Field(..., min_length=1, max_length=120)
+    lat: float = Field(..., ge=-90.0, le=90.0)
+    lon: float = Field(..., ge=-180.0, le=180.0)
+    soil_type: str = Field("Red Loamy", min_length=1, max_length=60)
+    avg_ph: float = Field(6.8, ge=0.0, le=14.0)
+    acres: float = Field(1.0, gt=0.0, le=100000.0)
     irrigation: str = Field("rainfed", pattern="^(rainfed|borewell)$")
     planting_month: int = Field(6, ge=1, le=12)
     max_duration_days: Optional[int] = Field(None, ge=45, le=400)
-    previous_crop: str = "none"
-    max_budget: Optional[float] = Field(None, gt=0)
+    previous_crop: str = Field("none", max_length=80)
+    max_budget: Optional[float] = Field(None, gt=0.0, le=1e12)
     include_perennials: bool = False
 
 def fetch_weather_profile(lat: float, lon: float, planting_month: int) -> dict:
@@ -126,6 +146,7 @@ def fetch_weather_profile(lat: float, lon: float, planting_month: int) -> dict:
     is_current_month = (planting_month == today.month)
     cache_key = (round(lat, 2), round(lon, 2), planting_month, today.isoformat() if is_current_month else "hist5y")
     if cache_key in WEATHER_SESSION_CACHE:
+        WEATHER_SESSION_CACHE.move_to_end(cache_key)
         return WEATHER_SESSION_CACHE[cache_key]
 
     # 1. Fetch 5-year historical archive (e.g., 2021-01-01 to 2025-12-31)
@@ -144,7 +165,7 @@ def fetch_weather_profile(lat: float, lon: float, planting_month: int) -> dict:
     }
 
     try:
-        r = requests.get(archive_url, params=archive_params, timeout=15)
+        r = HTTP_SESSION.get(archive_url, params=archive_params, timeout=15)
         r.raise_for_status()
         daily = r.json()["daily"]
 
@@ -203,7 +224,7 @@ def fetch_weather_profile(lat: float, lon: float, planting_month: int) -> dict:
                 "forecast_days": 16,
                 "timezone": "Asia/Kolkata",
             }
-            fc_r = requests.get(fc_url, params=fc_params, timeout=10)
+            fc_r = HTTP_SESSION.get(fc_url, params=fc_params, timeout=10)
             fc_r.raise_for_status()
             fc_daily = fc_r.json()["daily"]
 
@@ -216,7 +237,7 @@ def fetch_weather_profile(lat: float, lon: float, planting_month: int) -> dict:
         except Exception:
             pass  # Gracefully keep 5-year historical average
 
-    WEATHER_SESSION_CACHE[cache_key] = profile
+    _cache_set(WEATHER_SESSION_CACHE, cache_key, profile, MAX_WEATHER_CACHE_SIZE)
     return profile
 
 def recommend_sowing_window(
@@ -418,6 +439,11 @@ def get_live_district_price(state: str, district: str, commodity: str) -> Option
     """Optional live Agmarknet lookup when DATA_GOV_API_KEY is configured."""
     if not DATA_GOV_API_KEY:
         return None
+    cache_key = (date.today().isoformat(), state.lower(), district.lower(), commodity.lower())
+    if cache_key in PRICE_SESSION_CACHE:
+        PRICE_SESSION_CACHE.move_to_end(cache_key)
+        return PRICE_SESSION_CACHE[cache_key]
+
     url = f"https://api.data.gov.in/resource/{AGMARKNET_RESOURCE_ID}"
     params = {
         "api-key": DATA_GOV_API_KEY,
@@ -427,45 +453,69 @@ def get_live_district_price(state: str, district: str, commodity: str) -> Option
         "filters[district]": district.title(),
         "filters[commodity]": commodity,
     }
+    price: Optional[float] = None
     try:
-        records = requests.get(url, params=params, timeout=5).json().get("records", [])
+        resp = HTTP_SESSION.get(url, params=params, timeout=5)
+        resp.raise_for_status()
+        records = resp.json().get("records", [])
         prices = [float(r["modal_price"]) for r in records if r.get("modal_price")]
         if prices:
-            return round(sum(prices) / len(prices), 0)
+            price = round(sum(prices) / len(prices), 0)
     except Exception:
-        pass
-    return None
+        price = None
+
+    _cache_set(PRICE_SESSION_CACHE, cache_key, price, MAX_PRICE_CACHE_SIZE)
+    return price
 
 
 # --- API Endpoints ---
 
+@app.get("/api/health")
+def health_check():
+    return {
+        "status": "ok",
+        "model_loaded": model is not None,
+        "villages_db_present": os.path.exists(DB_PATH),
+        "trained_crops": len(TRAINED_CROPS),
+    }
+
+
 @app.get("/api/villages")
-def autocomplete_villages(q: str = Query(..., min_length=2), limit: int = 8):
-    tokens = [t.strip().replace('"', "") for t in q.split() if t.strip()]
+def autocomplete_villages(
+    q: str = Query(..., min_length=2, max_length=100),
+    limit: int = Query(8, ge=1, le=50),
+):
+    # Extract alphanumeric/word tokens only so FTS5 operators (*, ", :, ^, etc.) cannot break queries
+    tokens = re.findall(r"[^\W_]+", q)
     if not tokens:
         return []
-    fts_query = " ".join(f'"{t}"*' for t in tokens)
+    fts_query = " ".join(f'"{t}"*' for t in tokens[:10])
 
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    cur = conn.execute(
-        """
-        SELECT village, subdistrict, district, state, lat, lon, soil_type, avg_ph
-        FROM villages_fts
-        WHERE villages_fts MATCH ?
-        LIMIT ?
-        """,
-        (fts_query, limit),
-    )
-    results = []
-    for row in cur.fetchall():
-        d = dict(row)
-        sub = "" if str(d["subdistrict"]).lower() in ("none", "nan", "") else d["subdistrict"]
-        parts = [p for p in [d["village"], sub, d["district"], d["state"]] if p]
-        d["label"] = ", ".join(parts)
-        results.append(d)
-    conn.close()
-    return results
+    if not os.path.exists(DB_PATH):
+        raise HTTPException(status_code=503, detail="Village database is unavailable.")
+
+    conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    try:
+        conn.row_factory = sqlite3.Row
+        cur = conn.execute(
+            """
+            SELECT village, subdistrict, district, state, lat, lon, soil_type, avg_ph
+            FROM villages_fts
+            WHERE villages_fts MATCH ?
+            LIMIT ?
+            """,
+            (fts_query, limit),
+        )
+        results = []
+        for row in cur.fetchall():
+            d = dict(row)
+            sub = "" if str(d["subdistrict"]).lower() in ("none", "nan", "") else d["subdistrict"]
+            parts = [p for p in [d["village"], sub, d["district"], d["state"]] if p]
+            d["label"] = ", ".join(parts)
+            results.append(d)
+        return results
+    finally:
+        conn.close()
 
 
 @app.get("/api/crops")
@@ -699,6 +749,8 @@ def predict_crops(req: PredictRequest):
                 "profit_range_high_inr": round((total_yield_q * high_price) - total_cost, 0),
                 "price_risk": "High (Perishable Vegetable)",
                 "rotation_note": rot_note,
+                "regional_status": reg_status,
+                "suitability_score": suit_score,
             })
 
     # 4. Balanced Quota: Top 8 Field Crops + Top 6 Vegetables (prevents veg crowding out staples)
